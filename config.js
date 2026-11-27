@@ -5,7 +5,7 @@
 export const config = {
   brand: {
     product: 'Offer Builder',
-    logo: 'assets/bifro-logo-dark.png',
+    logo: 'assets/bifro-logo-light.png',
     logoAlt: 'Bifro',
     tagline: 'Write an offer that survives a skeptical buyer.',
     footerLine: 'Practical tools for Canadian small businesses.',
