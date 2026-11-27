@@ -1,0 +1,23 @@
+{
+  "name": "ai-offer-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn what you sell into three copy-ready offer frames, scored on clarity, specificity, risk reversal and proof.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://bifro.ca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bifro/ai-offer-builder.git"
+  },
+  "scripts": {
+    "start": "npx --yes serve . -l 4174",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "verify": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offer Builder</title>
+    <meta
+      name="description"
+      content="Turn what you sell into three copy-ready offer frames, scored against clarity, specificity, risk reversal and proof. Free, private, no signup."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#07130f" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307130f'/%3E%3Cpath d='M18 34l10 10 18-22' stroke='%2334d399' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#builder">Skip to the builder</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Offer Builder home">
+        <img
+          class="brand-logo"
+          data-config="logo"
+          src="assets/bifro-logo-dark.png"
+          alt="Bifro"
+          width="77"
+          height="28"
+        />
+        <span class="brand-product" data-config="product">Offer Builder</span>
+      </a>
+      <a class="header-link" href="#rubric">The rubric</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">Free tool · no signup · runs offline</p>
+        <h1>An offer a stranger could repeat.</h1>
+        <p class="lede">
+          Fill in eight fields. You get three framings of the same offer, a score
+          against the four things buyers weigh, and the specific fix for whatever
+          is weak. No AI, no account, nothing sent anywhere.
+        </p>
+      </section>
+
+      <div class="builder" id="builder">
+        <section class="panel" aria-label="Offer inputs">
+          <div class="panel-head">
+            <h2>Your offer</h2>
+            <div class="panel-actions">
+              <button type="button" class="button button--ghost button--small" id="load-example">
+                Load example
+              </button>
+              <button type="button" class="button button--ghost button--small" id="clear-form">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <form id="offer-form" novalidate>
+            <div class="field">
+              <label for="audience">Who is it for?</label>
+              <p class="hint">Narrow enough that you could name ten of them.</p>
+              <input id="audience" name="audience" autocomplete="off" placeholder="independent dental clinics with two to five chairs" />
+            </div>
+
+            <div class="field">
+              <label for="problem">What is the expensive problem?</label>
+              <p class="hint">State it the way they would, including the cost if you know it.</p>
+              <textarea id="problem" name="problem" rows="2" placeholder="no-shows quietly eating 18% of the appointment book every month"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="outcome">What changes for them?</label>
+              <p class="hint">A result they could photograph or measure.</p>
+              <input id="outcome" name="outcome" autocomplete="off" placeholder="a full appointment book with 30% fewer no-shows" />
+            </div>
+
+            <div class="field">
+              <label for="timeframe">By when?</label>
+              <p class="hint">A deadline makes the promise testable.</p>
+              <input id="timeframe" name="timeframe" autocomplete="off" placeholder="21 days" />
+            </div>
+
+            <div class="field">
+              <label for="deliverable">What exactly do they get?</label>
+              <p class="hint">The thing that arrives, not the category it belongs to.</p>
+              <textarea id="deliverable" name="deliverable" rows="2" placeholder="a WhatsApp reminder and deposit flow installed and managed for you"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="price">Price</label>
+              <p class="hint">Put a number on it, even if it is a range.</p>
+              <input id="price" name="price" autocomplete="off" placeholder="$2,400 setup + $450/month" />
+            </div>
+
+            <div class="field">
+              <label for="proof">Proof it works</label>
+              <p class="hint">One specific result beats a paragraph of claims.</p>
+              <textarea id="proof" name="proof" rows="2" placeholder="installed for 42 clinics, average no-show drop of 31% in the first month"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="guarantee">Risk reversal</label>
+              <p class="hint">What happens if it does not work? Say it plainly.</p>
+              <textarea id="guarantee" name="guarantee" rows="2" placeholder="if no-shows do not fall in 60 days we work free until they do"></textarea>
+            </div>
+          </form>
+        </section>
+
+        <aside class="score-panel" aria-live="polite">
+          <div class="score-head">
+            <p class="eyebrow">Offer strength</p>
+            <p class="score-value"><span id="score-total">0</span><span class="score-max">/100</span></p>
+            <p class="score-band" id="score-band">Thin</p>
+          </div>
+
+          <ul class="dimensions" id="dimensions"></ul>
+
+          <div class="fix-list" id="fix-list" hidden>
+            <h3>Fix next</h3>
+            <ol id="fix-items"></ol>
+          </div>
+
+          <p class="privacy">Everything stays in this tab. No account, no email, no tracking.</p>
+        </aside>
+      </div>
+
+      <section class="output" id="output" aria-live="polite">
+        <div class="output-head">
+          <h2>Three framings</h2>
+          <div class="output-actions">
+            <button type="button" class="button button--ghost button--small" id="copy-markdown">
+              Copy all as Markdown
+            </button>
+            <button type="button" class="button button--ghost button--small" id="download-markdown">
+              Download
+            </button>
+          </div>
+        </div>
+        <p class="muted" id="output-note">
+          The same offer, said three ways. Use the framing that matches how warm the
+          audience is.
+        </p>
+        <div class="frames" id="frames"></div>
+      </section>
+
+      <section class="rubric" id="rubric">
+        <h2>What the score measures</h2>
+        <div class="rubric-grid">
+          <div>
+            <h3>Clarity · 25</h3>
+            <p>Named audience, a problem in their words, an outcome a stranger could repeat.</p>
+          </div>
+          <div>
+            <h3>Specificity · 25</h3>
+            <p>A deadline with a number, a real price, a deliverable you could list, a metric.</p>
+          </div>
+          <div>
+            <h3>Risk reversal · 25</h3>
+            <p>A guarantee that exists and says what happens when the result does not.</p>
+          </div>
+          <div>
+            <h3>Proof · 25</h3>
+            <p>Evidence with a number, a percentage, a named client or a before/after.</p>
+          </div>
+        </div>
+        <p class="muted">
+          The rubric is deliberately blunt. A 90 is not a promise that the offer
+          sells; it means nothing obvious is missing. The market is still the judge.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="footer-brand" href="https://bifro.ca" rel="noopener" aria-label="Bifro">
+          <img
+            class="footer-logo"
+            data-config="logo"
+            src="assets/bifro-logo-dark.png"
+            alt="Bifro"
+            width="88"
+            height="32"
+          />
+        </a>
+        <div class="footer-copy">
+          <p data-config="footer-line">Practical tools for Canadian small businesses.</p>
+          <p class="footer-meta">
+            © <span data-config="year">2026</span>
+            <span data-config="company">Bifro Tech Inc.</span> ·
+            <a href="https://bifro.ca" rel="noopener">bifro.ca</a> ·
+            <a href="mailto:info@bifro.ca">info@bifro.ca</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">Templates, not copywriting. The market is still the judge.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
